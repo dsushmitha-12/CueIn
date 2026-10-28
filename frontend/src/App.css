@@ -1,0 +1,220 @@
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  background: #f7f9fc;
+  color: #17243a;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: white;
+  border-bottom: 1px solid #e6eaf0;
+}
+
+.logo {
+  color: #4258d6;
+  margin: 0;
+  font-size: 28px;
+}
+
+.nav-label {
+  color: #64748b;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 0 55px;
+}
+
+.eyebrow {
+  color: #4258d6;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: #64748b;
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+.lesson-section {
+  margin-bottom: 50px;
+}
+
+.lesson-section > p {
+  color: #64748b;
+}
+
+.sign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.sign-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 30px 15px;
+  background: white;
+  border: 2px solid #e6eaf0;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  color: #17243a;
+  transition: 0.2s;
+}
+
+.sign-card:hover {
+  border-color: #4258d6;
+  transform: translateY(-3px);
+}
+
+.sign-card.active {
+  border-color: #4258d6;
+  background: #eef1ff;
+}
+
+.sign-icon {
+  font-size: 35px;
+}
+
+.practice-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  margin-bottom: 65px;
+  border: 1px solid #e6eaf0;
+}
+
+.practice-section p {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.coming-soon {
+  min-height: 220px;
+  background: #eef1ff;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #4258d6;
+}
+
+.coming-soon span {
+  font-size: 42px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 20px 5%;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .hero {
+    padding: 50px 0 35px;
+  }
+
+  .practice-section {
+    grid-template-columns: 1fr;
+    padding: 25px;
+  }
+}
+
+
+.webcam-section {
+  background: white;
+  padding: 35px;
+  border: 1px solid #e6eaf0;
+  border-radius: 20px;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.webcam-section > p {
+  color: #64748b;
+}
+
+.camera-container {
+  max-width: 650px;
+  aspect-ratio: 16 / 9;
+  margin: 25px auto;
+  background: #17243a;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.camera-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: white;
+}
+
+.camera-controls button {
+  padding: 12px 28px;
+  background: #4258d6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.camera-controls button:hover {
+  background: #3045b8;
+}
+
+.camera-error {
+  color: #dc2626 !important;
+}
