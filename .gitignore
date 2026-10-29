@@ -1,11 +1,22 @@
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+*.log
+
+# Python
 .venv/
+venv/
 __pycache__/
 *.pyc
 
+# Environment variables
 .env
 .env.*
 !.env.example
 
+# Datasets and trained models
 data/
 datasets/
 *.mp4
@@ -14,6 +25,7 @@ datasets/
 *.h5
 *.keras
 
-node_modules/
-dist/
-*.log
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
