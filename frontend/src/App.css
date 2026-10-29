@@ -113,7 +113,7 @@ main {
   background: white;
   padding: 35px;
   border-radius: 20px;
-  margin-bottom: 65px;
+  margin-bottom: 35px;
   border: 1px solid #e6eaf0;
 }
 
@@ -135,6 +135,75 @@ main {
 
 .coming-soon span {
   font-size: 42px;
+}
+
+.webcam-section {
+  background: white;
+  padding: 35px;
+  border: 1px solid #e6eaf0;
+  border-radius: 20px;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.webcam-section > p {
+  color: #64748b;
+}
+
+.camera-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  aspect-ratio: 16 / 9;
+  margin: 25px auto;
+  background: #17243a;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.camera-container video,
+.landmark-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+
+.landmark-canvas {
+  pointer-events: none;
+}
+
+.camera-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: white;
+}
+
+.camera-controls button {
+  padding: 12px 28px;
+  background: #4258d6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.camera-controls button:hover {
+  background: #3045b8;
+}
+
+.camera-controls button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.camera-error {
+  color: #dc2626 !important;
 }
 
 footer {
@@ -161,60 +230,8 @@ footer {
     grid-template-columns: 1fr;
     padding: 25px;
   }
-}
 
-
-.webcam-section {
-  background: white;
-  padding: 35px;
-  border: 1px solid #e6eaf0;
-  border-radius: 20px;
-  margin-bottom: 60px;
-  text-align: center;
-}
-
-.webcam-section > p {
-  color: #64748b;
-}
-
-.camera-container {
-  max-width: 650px;
-  aspect-ratio: 16 / 9;
-  margin: 25px auto;
-  background: #17243a;
-  border-radius: 15px;
-  overflow: hidden;
-}
-
-.camera-container video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scaleX(-1);
-}
-
-.camera-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: white;
-}
-
-.camera-controls button {
-  padding: 12px 28px;
-  background: #4258d6;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.camera-controls button:hover {
-  background: #3045b8;
-}
-
-.camera-error {
-  color: #dc2626 !important;
+  .webcam-section {
+    padding: 20px;
+  }
 }
