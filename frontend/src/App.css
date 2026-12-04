@@ -70,7 +70,9 @@ main {
 
 .sign-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(
+    auto-fit, minmax(160px, 1fr)
+  );
   gap: 16px;
   margin-top: 25px;
 }
@@ -91,7 +93,7 @@ main {
   transition: 0.2s;
 }
 
-.sign-card:hover {
+.sign-card:hover:not(:disabled) {
   border-color: #4258d6;
   transform: translateY(-3px);
 }
@@ -99,6 +101,11 @@ main {
 .sign-card.active {
   border-color: #4258d6;
   background: #eef1ff;
+}
+
+.sign-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }
 
 .sign-icon {
@@ -113,7 +120,7 @@ main {
   background: white;
   padding: 35px;
   border-radius: 20px;
-  margin-bottom: 65px;
+  margin-bottom: 35px;
   border: 1px solid #e6eaf0;
 }
 
@@ -135,6 +142,314 @@ main {
 
 .coming-soon span {
   font-size: 42px;
+}
+
+.webcam-section {
+  background: white;
+  padding: 35px;
+  border: 1px solid #e6eaf0;
+  border-radius: 20px;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.webcam-section > p {
+  color: #64748b;
+}
+
+.practice-target {
+  display: inline-block;
+  background: #eef1ff;
+  color: #4258d6;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+
+.camera-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  aspect-ratio: 16 / 9;
+  margin: 25px auto;
+  background: #17243a;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.camera-container video,
+.landmark-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+
+.landmark-canvas {
+  pointer-events: none;
+}
+
+.camera-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: white;
+}
+
+.camera-controls button {
+  padding: 12px 28px;
+  background: #4258d6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.camera-controls button:hover:not(:disabled) {
+  background: #3045b8;
+}
+
+.camera-controls button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.camera-error {
+  color: #dc2626 !important;
+}
+
+.detection-status {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.detection-status p {
+  margin: 5px 0;
+}
+
+.position-guidance {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.position-guidance.good {
+  color: #16a34a;
+}
+
+.recording-indicator {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  color: white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.recording-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: recording-pulse 1.2s infinite;
+}
+
+@keyframes recording-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.recording-panel {
+  max-width: 650px;
+  margin: 25px auto 0;
+  padding: 25px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+}
+
+.recording-panel h3 {
+  margin-top: 0;
+}
+
+.recording-panel p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.record-button,
+.stop-record-button,
+.cancel-record-button {
+  border: none;
+  border-radius: 10px;
+  padding: 13px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.record-button {
+  background: #4258d6;
+  color: white;
+}
+
+.record-button:hover:not(:disabled) {
+  background: #3045b8;
+}
+
+.record-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stop-record-button {
+  background: #dc2626;
+  color: white;
+}
+
+.stop-record-button:hover {
+  background: #b91c1c;
+}
+
+.cancel-record-button {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.cancel-record-button:hover {
+  background: #cbd5e1;
+}
+
+.recording-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.recording-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.recording-stats > div {
+  padding: 18px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.recording-stats strong {
+  display: block;
+  font-size: 28px;
+  color: #4258d6;
+}
+
+.recording-stats span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.recording-progress {
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.recording-progress > div {
+  height: 100%;
+  background: #4258d6;
+  transition: width 0.1s linear;
+}
+
+.recording-note {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.recording-result {
+  max-width: 650px;
+  margin: 25px auto 0;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: left;
+}
+
+.recording-result h3 {
+  margin-top: 0;
+}
+
+.result-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.result-success h3 {
+  color: #15803d;
+}
+
+.result-warning {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+
+.result-warning h3 {
+  color: #92400e;
+}
+
+.recording-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.recording-summary-grid > div {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.recording-summary-grid span {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 7px;
+}
+
+.recording-summary-grid strong {
+  display: block;
+  font-size: 17px;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
 }
 
 footer {
@@ -161,60 +476,98 @@ footer {
     grid-template-columns: 1fr;
     padding: 25px;
   }
+
+  .webcam-section {
+    padding: 20px;
+  }
+
+  .recording-panel,
+  .recording-result {
+    padding: 18px;
+  }
+
+  .detection-status {
+    gap: 8px 15px;
+  }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .recording-dot {
+    animation: none;
+  }
 
-.webcam-section {
-  background: white;
-  padding: 35px;
-  border: 1px solid #e6eaf0;
-  border-radius: 20px;
-  margin-bottom: 60px;
-  text-align: center;
+  .recording-progress > div {
+    transition: none;
+  }
 }
 
-.webcam-section > p {
-  color: #64748b;
-}
-
-.camera-container {
-  max-width: 650px;
-  aspect-ratio: 16 / 9;
-  margin: 25px auto;
-  background: #17243a;
-  border-radius: 15px;
-  overflow: hidden;
-}
-
-.camera-container video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scaleX(-1);
-}
-
-.camera-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: white;
-}
-
-.camera-controls button {
-  padding: 12px 28px;
-  background: #4258d6;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.camera-controls button:hover {
-  background: #3045b8;
-}
-
-.camera-error {
-  color: #dc2626 !important;
-}
+/* CueIn studio design */
+.app { background: #f3f5fb; color: #20213e; }
+.navbar { padding: 12px max(24px, calc((100% - 1380px)/2)); gap: 16px; }
+.brand { display:flex; align-items:center; gap:10px; font-size:26px; font-weight:800; text-decoration:none; color:#20213e; }
+.brand-mark { display:grid; place-items:center; width:40px; height:40px; border-radius:12px; background:#5146d9; font-size:23px; }
+.brand-accent { color:#5146d9; }
+.prototype-label,.module-label { font-size:12px; color:#5146a5; background:#eeebfa; padding:7px 12px; border-radius:20px; white-space:nowrap; }
+main { max-width:1428px; padding:0 24px; }
+.hero { margin:18px 0; padding:20px 30px; display:flex; align-items:center; justify-content:space-between; gap:20px; text-align:left; border-radius:22px; background:radial-gradient(ellipse at 90% 0%,#5946a3,transparent 65%),linear-gradient(115deg,#201d46,#343078); color:white; box-shadow:0 8px 24px #29265a18; }
+.hero .eyebrow { color:#c4b5fd; margin:0 0 8px; }
+.hero h1 { font-size:clamp(25px,3vw,39px); margin:0 0 8px; letter-spacing:-1px; }
+.hero .subtitle { margin:0; max-width:750px; color:#e0def5; font-size:14px; line-height:1.5; }
+.hero-tags { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+.hero-tags span { border:1px solid #ffffff38; border-radius:20px; padding:5px 10px; font-size:11px; color:#e5e7ff; }
+.hero-art { width:135px; flex-shrink:0; }
+.lesson-section { margin-bottom:16px; }
+.section-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.section-heading h2 { margin:0; font-size:20px; }
+.section-heading p { margin:4px 0 0; color:#64748b; font-size:13px; }
+.sign-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:12px; }
+.sign-card { position:relative; flex-direction:row; text-align:left; padding:14px 10px; gap:9px; border-radius:14px; min-height:76px; box-shadow:0 3px 10px #25234b06; }
+.sign-card.active { border-color:#6555d9; background:#f4f0ff; }
+.lavender { --tint:#e8e4ff; } .rose { --tint:#fce7f3; } .mint { --tint:#d1fae5; } .amber { --tint:#fef3c7; } .sky { --tint:#dbeafe; }
+.sign-icon { display:grid; place-items:center; background:var(--tint); border-radius:11px; width:42px; height:42px; font-size:25px; flex-shrink:0; }
+.sign-copy { display:flex; flex-direction:column; gap:4px; min-width:0; font-size:14px; }
+.sign-copy small { font-size:11px; color:#64748b; font-weight:400; }
+.sign-number { position:absolute; right:8px; top:5px; font-size:9px; color:#64748b; }
+.selection-mark { margin-left:auto; color:#6555d9; font-size:14px; }
+.studio-grid { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr); gap:16px; align-items:start; }
+.practice-section,.webcam-section { display:block; min-width:0; margin:0; padding:18px; border-radius:18px; text-align:left; box-shadow:0 5px 20px #25234b08; }
+.practice-section h2,.webcam-section h2 { margin:5px 0 10px; font-size:22px; }
+.practice-section .eyebrow,.webcam-section .eyebrow { margin:0; font-size:10px; color:#5146d9; }
+.coming-soon { min-height:0; aspect-ratio:16/9; background:radial-gradient(circle at top right,white,var(--tint)); gap:8px; text-align:center; color:#403780; }
+.coming-soon p { margin:0; font-size:12px; }
+.practice-steps { padding-left:20px; color:#475569; font-size:13px; line-height:1.6; }
+.practice-steps li { margin-bottom:8px; }
+.resource-link { color:#5146d9; font-size:13px; font-weight:600; }
+.lesson-note { font-size:12px; border-top:1px solid #e2e8f0; padding-top:12px; }
+.webcam-section > p:not(.eyebrow) { font-size:13px; margin:8px 0; }
+.practice-target { padding:5px 10px; font-size:12px; }
+.camera-container { max-width:100%; width:100%; aspect-ratio:16/9; margin:10px 0; background:radial-gradient(ellipse at center,#303b61,#17243a); }
+.practice-controls { display:flex; flex-direction:column; gap:6px; }
+.camera-controls { display:flex; }
+.camera-controls button,.record-button,.stop-record-button,.cancel-record-button { padding:9px 15px; font-size:13px; }
+.camera-controls button,.record-button { background:#5146d9; }
+.detection-status { justify-content:flex-start; margin:0; gap:5px 14px; font-size:12px; }
+.position-guidance { font-size:12px; margin:0; }
+.recording-panel { max-width:none; margin:0; padding:10px 12px; border-radius:12px; }
+.recording-panel h3 { font-size:14px; margin:0 0 5px; }
+.recording-panel p { font-size:12px; margin:4px 0 8px; }
+.recording-stats { margin:6px 0; gap:8px; }
+.recording-stats > div { padding:6px 10px; }
+.recording-stats strong { font-size:18px; }
+.recording-actions { margin-top:8px; justify-content:flex-start; }
+.feedback-area { margin-top:10px; }
+.feedback-empty { padding:12px; background:#f4f2fc; border-radius:12px; font-size:13px; color:#5146a5; }
+.feedback-empty p { margin:5px 0 0; color:#64748b; }
+.recording-result { max-width:none; margin:8px 0 0; padding:12px; border-radius:12px; }
+.recording-result h3 { font-size:16px; margin:6px 0; }
+.recording-result p { font-size:13px; margin:6px 0; }
+.recording-summary-grid { gap:6px; margin:8px 0; }
+.recording-summary-grid > div { padding:8px; }
+.recording-summary-grid strong { font-size:14px; }
+.recording-summary-grid span { margin-bottom:3px; }
+.recording-result summary { cursor:pointer; font-weight:600; font-size:13px; }
+footer { padding:16px; }
+button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid #0d9488; outline-offset:3px; }
+@media(min-width:1000px) { .camera-container { width:100%; max-height:320px; } }
+@media(max-width:900px) { .sign-card { flex-direction:column; text-align:center; } .selection-mark { position:absolute; bottom:5px; right:8px; } .studio-grid { grid-template-columns:1fr 1.2fr; } }
+@media(max-width:700px) { main { padding:0 12px; } .navbar { padding:10px 12px; } .hero { padding:18px; } .hero-art { width:75px; } .studio-grid { grid-template-columns:1fr; } .sign-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .module-label { display:none; } .practice-section,.webcam-section { padding:14px; } }

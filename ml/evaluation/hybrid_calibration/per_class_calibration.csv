@@ -1,0 +1,6 @@
+sign,samples,original_correct,accepted,accepted_correct,accepted_wrong,rejected
+hello,2,2,2,2,0,0
+thank you,4,4,3,3,0,1
+please,5,5,5,5,0,0
+yes,6,5,4,4,0,2
+no,6,6,6,6,0,0

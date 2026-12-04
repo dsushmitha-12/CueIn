@@ -1,0 +1,39 @@
+{
+    "version": "1.0",
+    "model_type": "SVC",
+    "model_name": "CueIn SVM Experimental Baseline",
+    "kernel": "rbf",
+    "C": 1.0,
+    "gamma": "scale",
+    "frames_per_sequence": 32,
+    "features_per_frame": 106,
+    "flattened_feature_count": 3392,
+    "input_shape": [
+        32,
+        106
+    ],
+    "flatten_order": "C",
+    "class_names": [
+        "hello",
+        "thank you",
+        "please",
+        "yes",
+        "no"
+    ],
+    "label_map": {
+        "hello": 0,
+        "thank you": 1,
+        "please": 2,
+        "yes": 3,
+        "no": 4
+    },
+    "training_samples": 23,
+    "training_signers": 10,
+    "support_vectors": 23,
+    "spatial_normalization_version": "1.0",
+    "temporal_normalization_version": "1.0",
+    "scikit_learn_version": "1.9.1",
+    "uncertainty_rejection_enabled": false,
+    "probability_calibrated": false,
+    "experimental_only": true
+}

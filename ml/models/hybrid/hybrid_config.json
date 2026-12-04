@@ -1,0 +1,32 @@
+{
+  "model_name": "CueIn Wrist-DTW Hybrid",
+  "model_version": "2.0-experimental",
+  "input_shape": [
+    32,
+    106
+  ],
+  "class_names": [
+    "hello",
+    "thank you",
+    "please",
+    "yes",
+    "no"
+  ],
+  "wrist_weight": 0.5,
+  "dtw_weight": 0.5,
+  "dtw_window": 5,
+  "score_normalization": "median_of_minimum_class_distances",
+  "max_score": 0.7965953769161489,
+  "min_margin": 0.02687225157775186,
+  "minimum_calibration_coverage": 0.8,
+  "calibration_samples": 23,
+  "unique_signers": 10,
+  "calibration_method": "leave_one_signer_out",
+  "original_accuracy": 0.9565217391304348,
+  "accepted_accuracy": 1.0,
+  "coverage": 0.8695652173913043,
+  "independent_validation": false,
+  "unknown_sign_validation": false,
+  "live_webcam_validation": false,
+  "experimental": true
+}

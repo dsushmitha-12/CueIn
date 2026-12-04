@@ -1,0 +1,6 @@
+sign,samples,knn_recall,svm_recall
+hello,2,0.5,0.0
+thank you,4,0.75,0.0
+please,5,1.0,1.0
+yes,6,1.0,0.6666666666666666
+no,6,0.8333333333333334,0.6666666666666666

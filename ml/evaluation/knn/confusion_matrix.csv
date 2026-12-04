@@ -1,0 +1,6 @@
+actual,hello,thank you,please,yes,no
+hello,1,0,0,0,1
+thank you,0,3,1,0,0
+please,0,0,5,0,0
+yes,0,0,0,6,0
+no,0,0,0,1,5

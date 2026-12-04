@@ -1,31 +1,62 @@
 
-# Frontend
+# ==================================================
+# CueIn - Git Ignore Configuration
+# ==================================================
+
+# Frontend dependencies and build files
 node_modules/
 dist/
 dist-ssr/
 *.log
 
-# Python
+# Python virtual environments and cache
 .venv/
 venv/
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
 
-# Environment variables
+# Environment variables and credentials
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
-# Datasets and trained models
+# Datasets and raw recordings
 data/
 datasets/
 *.mp4
+*.avi
+*.mov
+*.webm
+
+# Trained models and reference data
 *.pth
 *.pt
 *.h5
 *.keras
+*.joblib
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.task
+*.onnx
 
-# Editor and operating system
+# Individual research sample and prediction records
+ml/evaluation/**/predictions.csv
+ml/evaluation/**/prediction_comparison.csv
+ml/evaluation/**/calibration_predictions.csv
+ml/evaluation/**/prediction_errors.csv
+ml/evaluation/**/predictions_with_rejection.csv
+ml/evaluation/**/live_preprocessing_compatibility.csv
+ml/evaluation/**/fold_results.csv
+
+# Editor and operating system files
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db

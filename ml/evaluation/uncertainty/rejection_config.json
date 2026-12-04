@@ -1,0 +1,19 @@
+{
+    "version": "1.0",
+    "model": "KNN",
+    "distance_metric": "euclidean",
+    "rejection_method": "nearest_neighbor_distance",
+    "maximum_distance": 11.651226043701172,
+    "minimum_correct_retention": 0.8,
+    "minimum_coverage": 0.7,
+    "calibration_samples": 23,
+    "accepted_samples": 19,
+    "rejected_samples": 4,
+    "accepted_accuracy": 0.9473684210526315,
+    "coverage": 0.8260869565217391,
+    "correct_retention": 0.9,
+    "unknown_sign_validation_completed": false,
+    "live_webcam_validation_completed": false,
+    "independent_threshold_validation": false,
+    "provisional_threshold": true
+}
