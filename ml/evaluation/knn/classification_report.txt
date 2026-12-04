@@ -1,0 +1,11 @@
+              precision    recall  f1-score   support
+
+       hello     1.0000    0.5000    0.6667         2
+   thank you     1.0000    0.7500    0.8571         4
+      please     0.8333    1.0000    0.9091         5
+         yes     0.8571    1.0000    0.9231         6
+          no     0.8333    0.8333    0.8333         6
+
+    accuracy                         0.8696        23
+   macro avg     0.9048    0.8167    0.8379        23
+weighted avg     0.8830    0.8696    0.8629        23

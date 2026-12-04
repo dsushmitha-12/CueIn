@@ -1,0 +1,28 @@
+
+# CueIn - Python Dependencies
+# Best Senior Design Project - Fall 2026
+# Development environment: Python 3.12
+
+# Backend and API
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+
+# Computer Vision
+mediapipe==1.2.3
+opencv-contrib-python==5.1.0.95
+
+# Machine Learning and Numerical Computing
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# Data Processing and Visualization
+pandas==3.1.1
+matplotlib==3.11.2
+
+# Dataset Acquisition and Utilities
+requests==2.34.2
+tqdm==4.70.1
+httpx==0.28.1
